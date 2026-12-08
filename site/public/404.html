@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="0; url=/solidjs-email/" />
+    <title>Page not found — solidjs-email</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #f8f9ff;
+        color: #0b1c30;
+        font-family: system-ui, sans-serif;
+        text-align: center;
+      }
+      a {
+        color: #103864;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Page not found</h1>
+      <p>The page moved or never existed.</p>
+      <p><a href="/solidjs-email/">Back to solidjs-email</a></p>
+    </main>
+    <script>
+      window.location.replace(
+        `/solidjs-email/${window.location.search}${window.location.hash}`,
+      );
+    </script>
+  </body>
+</html>

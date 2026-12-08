@@ -1,7 +1,7 @@
 {
   "name": "@solidjs-email/render",
   "version": "2.0.0",
-  "description": "Transform SolidJS components into HTML email templates",
+  "description": "Render SolidJS v2 components to HTML email, pretty HTML or plain text, for Resend, Nodemailer or any mail transport.",
   "sideEffects": false,
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -26,38 +26,51 @@
     "build": "tsdown src/index.ts",
     "build:watch": "tsdown src/index.ts --watch",
     "clean": "rm -rf dist",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "test": "vitest run --config ../../vitest.config.ts",
+    "test:watch": "vitest --config ../../vitest.config.ts"
   },
   "keywords": [
     "solidjs",
-    "email"
+    "solidjs-v2",
+    "email",
+    "html-email",
+    "email-templates",
+    "email-components",
+    "tailwindcss",
+    "typescript",
+    "email-rendering",
+    "render",
+    "ssr"
   ],
   "engines": {
     "node": ">=20.0.0"
   },
   "dependencies": {
     "@solidjs-email/tailwind": "workspace:*",
-    "html-to-text": "^9.0.5",
-    "prettier": "^3.5.3"
+    "html-to-text": "^10.0.1",
+    "prettier": "^3.10.1"
   },
   "peerDependencies": {
-    "solid-js": "^2.0.0-rc.1",
-    "@solidjs/web": "^2.0.0-rc.1"
+    "solid-js": "^2.0.0",
+    "@solidjs/web": "^2.0.0"
   },
   "devDependencies": {
-    "solid-js": "^2.0.0-rc.1",
+    "solid-js": "^2.0.4",
     "typescript": "^5.8.0",
-    "vitest": "^4.0.0",
-    "@solidjs/web": "^2.0.0-rc.1"
+    "vitest": "^5.1.2",
+    "@solidjs/web": "^2.0.4"
   },
   "author": "solidjs-email",
   "repository": {
     "type": "git",
-    "url": "https://github.com/solidjs-email/solidjs-email.git",
+    "url": "https://github.com/henrychea/solidjs-email.git",
     "directory": "packages/render"
   },
   "publishConfig": {
     "access": "public"
+  },
+  "homepage": "https://henrychea.github.io/solidjs-email/",
+  "bugs": {
+    "url": "https://github.com/henrychea/solidjs-email/issues"
   }
 }

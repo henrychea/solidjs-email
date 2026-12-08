@@ -1,7 +1,7 @@
 {
   "name": "@solidjs-email/dev-server",
   "version": "2.0.0",
-  "description": "Development server for previewing SolidJS email templates",
+  "description": "Local dev server and CLI to preview SolidJS email templates in the browser, with desktop and mobile viewports and an HTML source view.",
   "type": "module",
   "bin": {
     "solidjs-email": "./dist/cli.js"
@@ -19,39 +19,51 @@
   },
   "keywords": [
     "solidjs",
+    "solidjs-v2",
     "email",
-    "preview",
-    "dev-server"
+    "html-email",
+    "email-templates",
+    "email-components",
+    "tailwindcss",
+    "typescript",
+    "email-preview",
+    "dev-server",
+    "vite"
   ],
   "engines": {
     "node": ">=20.0.0"
   },
   "dependencies": {
+    "@kobalte/core": "^2.0.0",
     "@solidjs-email/components": "workspace:*",
     "@solidjs-email/render": "workspace:*",
-    "@solidjs/web": "^2.0.0-rc.1",
-    "@tailwindcss/vite": "^4.1.18",
-    "@tanstack/router-plugin": "^1.168.34",
-    "@tanstack/solid-router": "^2.0.0-rc.1",
-    "cac": "^6.7.14",
-    "picocolors": "^1.1.0",
-    "solid-js": "^2.0.0-rc.1",
-    "tailwindcss": "^4.1.18"
+    "@solidjs/web": "^2.0.4",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/router-plugin": "^1.170.0",
+    "@tanstack/solid-router": "^2.0.0-rc.12",
+    "cac": "^7.1.1",
+    "picocolors": "^1.1.1",
+    "solid-js": "^2.0.4",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@solidjs/start-devtools": "1.0.0-next.3",
-    "@solidjs/vite-plugin": "^3.0.0-next.31",
+    "@solidjs/start-devtools": "^1.0.1",
+    "@solidjs/vite-plugin": "^3.0.1",
     "@types/node": "^22.0.0",
     "typescript": "^5.8.0",
-    "vite": "^7.3.6"
+    "vite": "^8.4.1"
   },
   "author": "solidjs-email",
   "repository": {
     "type": "git",
-    "url": "https://github.com/solidjs-email/solidjs-email.git",
+    "url": "https://github.com/henrychea/solidjs-email.git",
     "directory": "packages/dev-server"
   },
   "publishConfig": {
     "access": "public"
+  },
+  "homepage": "https://henrychea.github.io/solidjs-email/",
+  "bugs": {
+    "url": "https://github.com/henrychea/solidjs-email/issues"
   }
 }

@@ -4,19 +4,31 @@ import { omit } from 'solid-js';
 
 export type PreviewProps = Readonly<
   Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children'> & {
-    children: string | string[];
+    children: JSX.Element;
   }
 >;
 
 const PREVIEW_MAX_LENGTH = 150;
 const whiteSpaceCodes = '\xa0\u200C\u200B\u200D\u200E\u200F\uFEFF';
 
+function toText(child: unknown): string {
+  if (child === null || child === undefined || typeof child === 'boolean') {
+    return '';
+  }
+  if (typeof child === 'function') {
+    return toText((child as () => unknown)());
+  }
+  if (Array.isArray(child)) {
+    return child.map(toText).join('');
+  }
+  return String(child);
+}
+
 export const Preview: Component<PreviewProps> = (props) => {
   const others = omit(props, 'children');
 
   const text = () => {
-    const c = props.children ?? '';
-    return (Array.isArray(c) ? c.join('') : c).substring(0, PREVIEW_MAX_LENGTH);
+    return toText(props.children).substring(0, PREVIEW_MAX_LENGTH);
   };
 
   const whitespace = () => {

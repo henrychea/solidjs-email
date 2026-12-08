@@ -11,7 +11,7 @@ export default defineConfig({
     tanstackRouter({ target: 'solid' }),
     solid({
       start: {
-        setup: './src/setup.tsx',
+        serverRenderSetup: './src/setup.tsx',
       },
       ssr: true,
       serverFunctions: true,

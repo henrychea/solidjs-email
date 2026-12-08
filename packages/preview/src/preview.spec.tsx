@@ -36,6 +36,13 @@ describe('<Preview> component', () => {
     expect(html).toContain('Part 1Part 2Part 3');
   });
 
+  it('renders reactive function children', async () => {
+    const text = () => 'Dynamic preview text';
+    const html = await render(() => <Preview>{text()}</Preview>);
+    expect(html).toContain('Dynamic preview text');
+    expect(html).not.toContain('Dynamic preview text()');
+  });
+
   it('truncates text to 150 characters', async () => {
     const longText = 'A'.repeat(200);
     const html = await render(() => <Preview>{longText}</Preview>);

@@ -54,7 +54,8 @@
       "a11y": {
         "noStaticElementInteractions": "off",
         "noSvgWithoutTitle": "off",
-        "noAutofocus": "off"
+        "noAutofocus": "off",
+        "noAmbiguousAnchorText": "off"
       },
       "correctness": {
         "noUnusedImports": "warn",

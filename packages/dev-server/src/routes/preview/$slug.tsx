@@ -1,8 +1,12 @@
+import { Button } from '@kobalte/core/button';
+import { Tabs } from '@kobalte/core/tabs';
+import { ToggleGroup } from '@kobalte/core/toggle-group';
 import { createFileRoute, Link } from '@tanstack/solid-router';
 import { type Component, createSignal, Show } from 'solid-js';
 import { fetchEmailData } from '../../lib/server';
 
 type ViewMode = 'preview' | 'html';
+type Viewport = 'desktop' | 'mobile';
 
 export const Route = createFileRoute('/preview/$slug')({
   loader: async ({ params: { slug } }) => fetchEmailData(slug),
@@ -13,6 +17,7 @@ function PreviewPage() {
   const emailData = Route.useLoaderData();
   const params = Route.useParams();
   const [viewMode, setViewMode] = createSignal<ViewMode>('preview');
+  const [viewport, setViewport] = createSignal<Viewport>('desktop');
   const [copied, setCopied] = createSignal(false);
 
   const copyToClipboard = async () => {
@@ -30,11 +35,17 @@ function PreviewPage() {
         templates={emailData().templates ?? []}
         currentSlug={params().slug}
       />
-      <div class="flex-1 flex flex-col">
+      <Tabs
+        value={viewMode()}
+        onChange={(value) => setViewMode(value as ViewMode)}
+        class="flex-1 flex flex-col"
+      >
         <Topbar
           title={emailData().template?.name ?? 'Loading...'}
           viewMode={viewMode()}
           onViewModeChange={setViewMode}
+          viewport={viewport()}
+          onViewportChange={setViewport}
           onCopy={copyToClipboard}
           copied={copied()}
         />
@@ -48,15 +59,18 @@ function PreviewPage() {
             </div>
           </Show>
           <Show when={!emailData().error}>
-            <Show when={viewMode() === 'preview'}>
-              <PreviewFrame html={emailData().html ?? ''} />
-            </Show>
-            <Show when={viewMode() === 'html'}>
+            <Tabs.Content value="preview" class="h-full">
+              <PreviewFrame
+                html={emailData().html ?? ''}
+                viewport={viewport()}
+              />
+            </Tabs.Content>
+            <Tabs.Content value="html" class="h-full">
               <CodeView html={emailData().html ?? ''} />
-            </Show>
+            </Tabs.Content>
           </Show>
         </main>
-      </div>
+      </Tabs>
     </div>
   );
 }
@@ -116,6 +130,8 @@ const Topbar: Component<{
   title: string;
   viewMode: ViewMode;
   onViewModeChange: (mode: ViewMode) => void;
+  viewport: Viewport;
+  onViewportChange: (viewport: Viewport) => void;
   onCopy: () => void;
   copied: boolean;
 }> = (props) => {
@@ -123,31 +139,46 @@ const Topbar: Component<{
     <header class="h-14 px-4 border-b border-[var(--color-border)] flex items-center justify-between bg-[var(--color-bg-secondary)]">
       <h1 class="font-medium text-[var(--color-text)]">{props.title}</h1>
       <div class="flex items-center gap-2">
-        <div class="flex bg-[var(--color-bg-tertiary)] rounded p-1">
-          <button
-            type="button"
-            onClick={() => props.onViewModeChange('preview')}
-            class={`px-3 py-1 text-sm rounded transition-colors ${
-              props.viewMode === 'preview'
-                ? 'bg-[var(--color-accent)] text-white'
-                : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
-            }`}
+        <Tabs.List
+          aria-label="View mode"
+          class="flex bg-[var(--color-bg-tertiary)] rounded p-1"
+        >
+          <Tabs.Trigger
+            value="preview"
+            class="px-3 py-1 text-sm rounded transition-colors text-[var(--color-text-muted)] hover:text-[var(--color-text)] aria-selected:bg-[var(--color-accent)] aria-selected:text-white"
           >
             Preview
-          </button>
-          <button
-            type="button"
-            onClick={() => props.onViewModeChange('html')}
-            class={`px-3 py-1 text-sm rounded transition-colors ${
-              props.viewMode === 'html'
-                ? 'bg-[var(--color-accent)] text-white'
-                : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
-            }`}
+          </Tabs.Trigger>
+          <Tabs.Trigger
+            value="html"
+            class="px-3 py-1 text-sm rounded transition-colors text-[var(--color-text-muted)] hover:text-[var(--color-text)] aria-selected:bg-[var(--color-accent)] aria-selected:text-white"
           >
             HTML
-          </button>
-        </div>
-        <button
+          </Tabs.Trigger>
+        </Tabs.List>
+        <ToggleGroup
+          multiple={false}
+          value={props.viewport}
+          onChange={(value) =>
+            props.onViewportChange((value ?? 'desktop') as Viewport)
+          }
+          aria-label="Preview viewport"
+          class="flex bg-[var(--color-bg-tertiary)] rounded p-1"
+        >
+          <ToggleGroup.Item
+            value="desktop"
+            class="px-3 py-1 text-sm rounded transition-colors text-[var(--color-text-muted)] hover:text-[var(--color-text)] aria-pressed:bg-[var(--color-accent)] aria-pressed:text-white"
+          >
+            Desktop
+          </ToggleGroup.Item>
+          <ToggleGroup.Item
+            value="mobile"
+            class="px-3 py-1 text-sm rounded transition-colors text-[var(--color-text-muted)] hover:text-[var(--color-text)] aria-pressed:bg-[var(--color-accent)] aria-pressed:text-white"
+          >
+            Mobile
+          </ToggleGroup.Item>
+        </ToggleGroup>
+        <Button
           type="button"
           onClick={props.onCopy}
           class="px-3 py-1.5 text-sm rounded bg-[var(--color-bg-tertiary)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors flex items-center gap-2"
@@ -163,16 +194,21 @@ const Topbar: Component<{
               Copy HTML
             </>
           )}
-        </button>
+        </Button>
       </div>
     </header>
   );
 };
 
-const PreviewFrame: Component<{ html: string }> = (props) => {
+const PreviewFrame: Component<{ html: string; viewport: Viewport }> = (props) => {
   return (
-    <div class="h-full p-4 bg-[var(--color-bg-tertiary)]">
-      <div class="h-full bg-white rounded-lg shadow-lg overflow-hidden">
+    <div class="h-full p-4 bg-[var(--color-bg-tertiary)] flex justify-center">
+      <div
+        class="h-full w-full bg-white rounded-lg shadow-lg overflow-hidden transition-[max-width] duration-200"
+        style={{
+          'max-width': props.viewport === 'mobile' ? '390px' : '100%',
+        }}
+      >
         <iframe
           srcdoc={props.html}
           class="w-full h-full border-0"
