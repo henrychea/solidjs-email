@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/code-inline",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "SolidJS email inline code component: inline code that renders as a plain span in clients that strip the code element, such as Orange.fr.",
   "sideEffects": false,
   "main": "./dist/index.js",

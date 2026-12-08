@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/column",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "SolidJS email column component: a table cell for multi-column HTML email layouts.",
   "sideEffects": false,
   "main": "./dist/index.js",

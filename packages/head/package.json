@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/head",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "SolidJS email head component: the head element with content-type and Apple Mail meta tags for HTML email templates.",
   "sideEffects": false,
   "main": "./dist/index.js",

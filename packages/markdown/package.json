@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/markdown",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "SolidJS email markdown component: convert Markdown to email-safe HTML with inline styles.",
   "sideEffects": false,
   "main": "./dist/index.js",

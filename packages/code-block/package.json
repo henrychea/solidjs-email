@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/code-block",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "SolidJS email code block component: syntax-highlighted code with Prism themes and inline styles for HTML email.",
   "sideEffects": false,
   "main": "./dist/index.js",

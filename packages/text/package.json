@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/text",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "SolidJS email text component: a paragraph with email-safe default margins for HTML email templates.",
   "sideEffects": false,
   "main": "./dist/index.js",

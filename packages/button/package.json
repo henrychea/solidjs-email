@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/button",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "SolidJS email button component: a table-safe HTML email link button with an Outlook fallback.",
   "sideEffects": false,
   "main": "./dist/index.js",

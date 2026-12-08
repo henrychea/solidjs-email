@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/body",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "SolidJS email body component: the body element with email-client-safe style handling for HTML email templates.",
   "sideEffects": false,
   "main": "./dist/index.js",

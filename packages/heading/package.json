@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/heading",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "SolidJS email heading component: h1 to h6 headings with margin shorthand props for HTML email templates.",
   "sideEffects": false,
   "main": "./dist/index.js",

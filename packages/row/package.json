@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/row",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "SolidJS email row component: a table row for multi-column HTML email layouts.",
   "sideEffects": false,
   "main": "./dist/index.js",

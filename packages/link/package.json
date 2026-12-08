@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/link",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "SolidJS email link component: an anchor with email-safe default styles for HTML email templates.",
   "sideEffects": false,
   "main": "./dist/index.js",

@@ -1,7 +1,7 @@
 import type { Component } from 'solid-js';
 import { GithubIcon, MailIcon } from './icons';
 
-const version = '2.0.0';
+const version = '2.0.1';
 
 export const SiteHeader: Component = () => {
   return (

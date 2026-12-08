@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/dev-server",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Local dev server and CLI to preview SolidJS email templates in the browser, with desktop and mobile viewports and an HTML source view.",
   "type": "module",
   "bin": {

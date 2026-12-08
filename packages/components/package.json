@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/components",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "All solidjs-email components in one package: table-safe HTML email primitives for SolidJS v2, such as Button, Container, Section, Row, Column and Text.",
   "sideEffects": false,
   "main": "./dist/index.js",

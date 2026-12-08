@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/tailwind",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Tailwind CSS v4 for SolidJS HTML email: wrap a template and inline utility classes as email-safe styles.",
   "sideEffects": false,
   "main": "./dist/index.js",
