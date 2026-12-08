@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/render",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Render SolidJS v2 components to HTML email, pretty HTML or plain text, for Resend, Nodemailer or any mail transport.",
   "sideEffects": false,
   "main": "./dist/index.js",

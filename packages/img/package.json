@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/img",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "SolidJS email image component: an image with email-safe default styles for HTML email templates.",
   "sideEffects": false,
   "main": "./dist/index.js",

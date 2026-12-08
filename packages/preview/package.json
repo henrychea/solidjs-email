@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/preview",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "SolidJS email preview text component: set the inbox preview line (preheader) of an HTML email.",
   "sideEffects": false,
   "main": "./dist/index.js",

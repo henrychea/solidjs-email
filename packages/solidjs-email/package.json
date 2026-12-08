@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/main",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "SolidJS email components and renderer: build table-safe HTML emails with JSX, Tailwind CSS and TypeScript. React Email for SolidJS v2.",
   "sideEffects": false,
   "type": "module",

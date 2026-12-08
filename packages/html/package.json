@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/html",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "SolidJS email html component: the root element with lang and dir attributes for HTML email templates.",
   "sideEffects": false,
   "main": "./dist/index.js",

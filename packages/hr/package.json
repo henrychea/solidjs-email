@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/hr",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "SolidJS email divider component: a horizontal rule with email-safe default styles for HTML email templates.",
   "sideEffects": false,
   "main": "./dist/index.js",

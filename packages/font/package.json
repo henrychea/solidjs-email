@@ -1,6 +1,6 @@
 {
   "name": "@solidjs-email/font",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "SolidJS email font component: load web fonts with fallback font families in HTML email templates.",
   "sideEffects": false,
   "main": "./dist/index.js",
